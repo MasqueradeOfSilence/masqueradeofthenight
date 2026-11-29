@@ -11,6 +11,8 @@
   // yes, use it to grab the child elements, I think
   // let's write this out on paper.
 
+// here's the problem. foreach doesn't work probably because the containers aren't children of the buttons
+// they're just located below. \o/
 var allDropdowns = document.querySelectorAll(".dropdown-button");
 allDropdowns.forEach(element => {
   var correspondingDropdown = element.querySelector(".dropdown-container");
