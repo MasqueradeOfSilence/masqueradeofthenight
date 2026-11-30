@@ -15,12 +15,12 @@
 // they're just located below. \o/
 console.log("am I printed"); // yes
 var allDropdowns = document.querySelectorAll(".dropdown-group");
-console.log("all " + allDropdowns);
 allDropdowns.forEach(element => {
   // this or the button?
-  var correspondingDropdown = element.querySelector(".dropdown-container");
+  var correspondingDropdown = element.querySelector(".dropdown-button");
   correspondingDropdown?.addEventListener("click", function() {
     console.log("I WAS CLICKED");
+    // TODO: DO NOT actually set the dropdown itself. Bad bad bad lol
     if (correspondingDropdown !== null)
     {
       if (window.getComputedStyle(correspondingDropdown).display === "inline-block")
