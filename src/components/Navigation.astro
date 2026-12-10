@@ -2,92 +2,33 @@
 ---
 <script src="https://kit.fontawesome.com/ae2377133e.js" crossorigin="anonymous"></script>
 <script>
-
-
-  // This time, need to iterate through all elements in order. 
-  // nope -- arrows aren't moving anymore and it only ever expands the second one, Me Creative
-  // and the arrows aren't toggling
-  // try document.querySelectorAll?
-  // yes, use it to grab the child elements, I think
-  // let's write this out on paper.
-
-// here's the problem. foreach doesn't work probably because the containers aren't children of the buttons
-// they're just located below. \o/
-console.log("am I printed"); // yes
 var allDropdowns = document.querySelectorAll(".dropdown-group");
 allDropdowns.forEach(element => {
-  // this or the button?
   var correspondingDropdown = element.querySelector(".dropdown-button");
   correspondingDropdown?.addEventListener("click", function() {
-    console.log("I WAS CLICKED");
-    // TODO: DO NOT actually set the dropdown itself. Bad bad bad lol
-    if (correspondingDropdown !== null)
-    {
-      if (window.getComputedStyle(correspondingDropdown).display === "inline-block")
-      {
-        correspondingDropdown?.setAttribute("style", "display: none");
-      }
-      else
-      {
-        correspondingDropdown?.setAttribute("style", "display: inline-block");
-      }
-    }
-
     var rightArrow = element.querySelector(".right-arrow");
     var downArrow = element.querySelector(".down-arrow");
+    // TODO no one likes that dropdown-button and dropdown-container sound so similar. rename 
+    var correspondingContainer = element.querySelector(".dropdown-container");
     if (rightArrow != null && downArrow != null)
     {
       if (window.getComputedStyle(rightArrow).display === "inline-block")
       {
         rightArrow.setAttribute("style", "display: none");
         downArrow.setAttribute("style", "display: inline-block");
+        correspondingContainer?.setAttribute("style", "display: inline-block");
       }
       else
       {
         rightArrow.setAttribute("style", "display: inline-block");
         downArrow.setAttribute("style", "display: none");
+        correspondingContainer?.setAttribute("style", "none");
       }
     }
   });
 });
-
-
-
   // // Can I move this to TS? This is clunky
-  // var dropdowns = document.getElementsByClassName("dropdown-button");
-  // // Iterate through every container and corresponding dropdown button, and hook them up to each other.
-  // // TODO need to fix the creative menu so it doesn't open this one, then refactor to TS after each menu is clean
-  // var dropdownContainer = document.getElementsByClassName("dropdown-container")[0];
-  // for (var i = 0; i < dropdowns.length; i++)
-  // {
-  //   var dropdown = dropdowns[i];
-  //   dropdown.addEventListener("click", function() {
-  //     // console.log("omg I got clicked");
-  //     if (window.getComputedStyle(dropdownContainer).display === "inline-block")
-  //     {
-  //       dropdownContainer.setAttribute("style", "display: none");
-  //     }
-  //     else
-  //     {
-  //       dropdownContainer.setAttribute("style", "display: inline-block");
-  //     }
 
-  //       // TODO still don't like this 0-index dependence. Would also like a smooth animation
-  //       var rightArrow = document.getElementsByClassName("right-arrow")[0];
-  //       var downArrow = document.getElementsByClassName("down-arrow")[0];
-  //       if (window.getComputedStyle(rightArrow).display === "inline-block")
-  //       {
-  //         rightArrow.setAttribute("style", "display: none");
-  //         downArrow.setAttribute("style", "display: inline-block");
-  //       }
-  //       else
-  //       {
-  //         rightArrow.setAttribute("style", "display: inline-block");
-  //         downArrow.setAttribute("style", "display: none");
-  //       }
-
-  //   });
-  // }
 </script>
 <div id="sideNavigator">
   <a href="#">Home </a>
@@ -110,6 +51,7 @@ allDropdowns.forEach(element => {
       </div>
   </div>
   <!-- Art, Writing, Music, Fan Works -->
+  <div class="dropdown-group">
     <a href="#" class="dropdown-button">Me: Creative
       <i class="fa-solid fa-chevron-right right-arrow"></i>
       <i class="fa-solid fa-angle-down down-arrow"></i>
@@ -121,6 +63,7 @@ allDropdowns.forEach(element => {
       <a href="#" class="indent-me">Fan Works</a>
       <a href="#" class="indent-me">Reality Hacking</a>
     </div>
+  </div>
   <!-- Code, Cyber, TPED, Game Dev, Math/Physics -->
   <a href="#">Me: Technical</a>
     <a href="#" class="indent-me">Programming</a>
