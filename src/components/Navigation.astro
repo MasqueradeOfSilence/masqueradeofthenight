@@ -30,7 +30,7 @@ allDropdowns.forEach(element => {
   // // Can I move this to TS? This is clunky
 
 </script>
-<div id="sideNavigator">
+<div id="side-navigator">
   <a href="#">Home </a>
   <div class="dropdown-group">
     <a href="#" class="dropdown-button">Site
@@ -110,12 +110,12 @@ allDropdowns.forEach(element => {
   {
     display: inline-block;
   }
-  #sideNavigator
+  #side-navigator
   {
     background: black;
     width: fit-content;
   }
-  #sideNavigator a 
+  #side-navigator a 
   {
       /* TODO explain why display: block makes it vertical as desired when applied to each a element */
       display: block;
@@ -126,8 +126,6 @@ allDropdowns.forEach(element => {
   {
       text-indent: 2em; /* TODO: em vs. rem? */
   }
-
-  /* TODO figure out a standard for case, do not mix dashes and camels */
   .dropdown-container
   {
     display: none;
