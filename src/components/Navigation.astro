@@ -8,8 +8,8 @@ allDropdowns.forEach(element => {
   correspondingDropdown?.addEventListener("click", function() {
     var rightArrow = element.querySelector(".right-arrow");
     var downArrow = element.querySelector(".down-arrow");
-    // TODO no one likes that dropdown-button and dropdown-container sound so similar. rename 
-    var correspondingContainer = element.querySelector(".dropdown-container");
+    // TODO no one likes that dropdown-button and dropdown-children sound so similar. rename 
+    var correspondingContainer = element.querySelector(".dropdown-children");
     if (rightArrow != null && downArrow != null)
     {
       if (window.getComputedStyle(rightArrow).display === "inline-block")
@@ -37,7 +37,7 @@ allDropdowns.forEach(element => {
       <i class="fa-solid fa-chevron-right right-arrow"></i>
       <i class="fa-solid fa-angle-down down-arrow"></i>
     </a>
-      <div class="dropdown-container">
+      <div class="dropdown-children">
         <a href="#" class="indent-me">Webmaster</a>
         <a href="#" class="indent-me">Now</a>
         <a href="#" class="indent-me">Blog</a>
@@ -56,7 +56,7 @@ allDropdowns.forEach(element => {
       <i class="fa-solid fa-chevron-right right-arrow"></i>
       <i class="fa-solid fa-angle-down down-arrow"></i>
     </a>
-    <div class="dropdown-container">
+    <div class="dropdown-children">
       <a href="#" class="indent-me">Artwork</a>
       <a href="#" class="indent-me">Writing</a>
       <a href="#" class="indent-me">Music</a>
@@ -70,7 +70,7 @@ allDropdowns.forEach(element => {
       <i class="fa-solid fa-chevron-right right-arrow"></i>
       <i class="fa-solid fa-angle-down down-arrow"></i>
     </a>
-    <div class="dropdown-container">
+    <div class="dropdown-children">
       <a href="#" class="indent-me">Programming</a>
       <a href="#" class="indent-me">IT and Cyber</a>
       <a href="#" class="indent-me">Engineering and Parks</a>
@@ -86,7 +86,7 @@ allDropdowns.forEach(element => {
         <i class="fa-solid fa-chevron-right right-arrow"></i>
         <i class="fa-solid fa-angle-down down-arrow"></i>
       </a>
-    <div class="dropdown-container">
+    <div class="dropdown-children">
       <a href="#" class="indent-me">Guestbook</a>
       <a href="#" class="indent-me">Resources</a>
       <a href="#" class="indent-me">Tutorials</a>
@@ -98,7 +98,7 @@ allDropdowns.forEach(element => {
       <i class="fa-solid fa-chevron-right right-arrow"></i>
       <i class="fa-solid fa-angle-down down-arrow"></i>
     </a>
-    <div class="dropdown-container">
+    <div class="dropdown-children">
       <!-- Arcade will have in-browser games; Gaming PC will have games I like, gaming reviews etc.
       Not sure where to put my bigger game download links yet, but probably Arcade. -->
       <a href="#" class="indent-me">Arcade</a>
@@ -148,7 +148,8 @@ allDropdowns.forEach(element => {
   {
       text-indent: 2em; /* TODO: em vs. rem? */
   }
-  .dropdown-container
+
+  .dropdown-children
   {
     display: none;
   }
