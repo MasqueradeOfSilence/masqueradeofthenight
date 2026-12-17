@@ -135,7 +135,9 @@ allDropdowns.forEach(element => {
   #side-navigator
   {
     background: black;
-    width: fit-content;
+    padding-right: 10%; /* % of the window */
+    width: fit-content; /* likely not the issue, but increasing the padding-right does not resolve it 
+    (it expands to the right -- resolve from first principles) */
   }
   #side-navigator a 
   {
