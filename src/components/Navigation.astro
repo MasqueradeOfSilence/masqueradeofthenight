@@ -8,6 +8,9 @@ allDropdowns.forEach(element => {
   correspondingDropdown?.addEventListener("click", function() {
     var rightArrow = element.querySelector(".right-arrow");
     var downArrow = element.querySelector(".down-arrow");
+    /*
+      Why does the weird expanding occur in the first place? Dx before you solve
+    */
     // TODO no one likes that dropdown-button and dropdown-children sound so similar. rename 
     var correspondingContainer = element.querySelector(".dropdown-children");
     if (rightArrow != null && downArrow != null)
