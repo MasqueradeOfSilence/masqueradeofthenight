@@ -10,6 +10,7 @@ allDropdowns.forEach(element => {
     var downArrow = element.querySelector(".down-arrow");
     /*
       Why does the weird expanding occur in the first place? Dx before you solve
+      want to make an accordion style dropdown
     */
     // TODO no one likes that dropdown-button and dropdown-children sound so similar. rename 
     var correspondingContainer = element.querySelector(".dropdown-children");
@@ -126,10 +127,12 @@ allDropdowns.forEach(element => {
     </div>
   </div>
     
-  <!-- Professional mode will be toggleable, and turned off at night and on weekends! -->
+  <!-- Professional mode will be toggleable, and turned off at night and on weekends!
+   My personal website will be this section with the toggle off, but anyone can toggle it on. -->
   <a href="#">Professional </a>
 </div>
 
+<!-- TODO can we create a separate CSS file or no? -->
 <style>
   i
   {
@@ -138,7 +141,8 @@ allDropdowns.forEach(element => {
   #side-navigator
   {
     background: black;
-    padding-right: 10%; /* % of the window */
+    border: 10px solid green;
+    padding-right: 5%; /* % of the window */
     width: fit-content; /* likely not the issue, but increasing the padding-right does not resolve it 
     (it expands to the right -- resolve from first principles) */
   }
@@ -146,17 +150,26 @@ allDropdowns.forEach(element => {
   {
       /* TODO explain why display: block makes it vertical as desired when applied to each a element */
       display: block;
-      margin-bottom: 1em;
+      margin-bottom: 1rem;
       color: white;
   }
   .indent-me
   {
-      text-indent: 2em; /* TODO: em vs. rem? */
+      text-indent: 2rem; /* em = relative to parent, rem = relative to root (<html>) element */
+  }
+
+  .dropdown-group
+  {
+    /* This is the one that is expanding to the right when it shouldn't
+    Why? */
+    border: 10px solid blue;
   }
 
   .dropdown-children
   {
+    /* display: none; visibility hidden and height 0 still make it too tall */
     display: none;
+    border: 10px solid red;
   }
   .down-arrow
   {
