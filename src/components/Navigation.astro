@@ -20,13 +20,13 @@ allDropdowns.forEach(element => {
       {
         rightArrow.setAttribute("style", "display: none");
         downArrow.setAttribute("style", "display: inline-block");
-        correspondingContainer?.setAttribute("style", "display: inline-block");
+        correspondingContainer?.setAttribute("style", "visibility: visible !important; height: 100%");
       }
       else
       {
         rightArrow.setAttribute("style", "display: inline-block");
         downArrow.setAttribute("style", "display: none");
-        correspondingContainer?.setAttribute("style", "none");
+        correspondingContainer?.setAttribute("style", "visibility: hidden !important; height: 0");
       }
     }
   });
@@ -141,35 +141,25 @@ allDropdowns.forEach(element => {
   #side-navigator
   {
     background: black;
-    border: 10px solid green;
-    padding-right: 5%; /* % of the window */
-    width: fit-content; /* likely not the issue, but increasing the padding-right does not resolve it 
-    (it expands to the right -- resolve from first principles) */
+    width: fit-content;
   }
   #side-navigator a 
   {
       /* TODO explain why display: block makes it vertical as desired when applied to each a element */
       display: block;
-      margin-bottom: 1rem;
       color: white;
+      margin-bottom: 1rem;
   }
   .indent-me
   {
       text-indent: 2rem; /* em = relative to parent, rem = relative to root (<html>) element */
   }
 
-  .dropdown-group
-  {
-    /* This is the one that is expanding to the right when it shouldn't
-    Why? */
-    border: 10px solid blue;
-  }
-
   .dropdown-children
   {
-    /* display: none; visibility hidden and height 0 still make it too tall */
-    display: none;
-    border: 10px solid red;
+    visibility: hidden !important;
+    height: 0;
+    padding-right: 1rem;
   }
   .down-arrow
   {
