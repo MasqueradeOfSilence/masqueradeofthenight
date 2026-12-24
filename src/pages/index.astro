@@ -19,8 +19,13 @@ import Navigation from '../components/Navigation.astro';
 	</script>
 
 	<body>
-		<Navigation />
-		<h1>Masquerade of the Night</h1>
+		<div id="nav">
+			<Navigation />
+		</div>
+		<div id="header">
+			<!-- TODO it's too far to the right. -->
+			<h1>Masquerade of the Night</h1>
+		</div>
 		my body is ready
 	</body>
 </html>
@@ -33,5 +38,10 @@ import Navigation from '../components/Navigation.astro';
 	h1
 	{
 		color: lavender;
+		text-align: center;
+	}
+	#nav
+	{
+		float: left;
 	}
 </style>
