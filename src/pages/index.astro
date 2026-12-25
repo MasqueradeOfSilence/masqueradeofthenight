@@ -20,12 +20,19 @@ import Navigation from '../components/Navigation.astro';
 	</script>
 
 	<body>
-		<div id="nav">
-			<Navigation />
-		</div>
-		<!-- I'm going to put an image above this -->
-		<div id="intro">
-			<Intro />
+		<div id="the-grid">
+			<div id="nav">
+				<Navigation />
+			</div>
+			<!-- TODO do we want semantic elements? -->
+			<div class="right-side">
+				<div id="cover-photo">
+					<a href=""><img src="src/images/crappy_cover_placeholder.png" alt="cover photo" class="cover"/></a>
+				</div>
+				<div id="intro">
+					<Intro />
+				</div>
+			</div>
 		</div>
 		my body is ready
 	</body>
@@ -36,13 +43,17 @@ import Navigation from '../components/Navigation.astro';
 	{
 		background-color: black;
 	}
-	#nav
+	.cover
 	{
-		float: left;
+		max-width: 75%;
 	}
-	#intro
+	#the-grid
 	{
-		/* TODO is % icky? better solution? */
-		padding-left: 20%;
+		display: grid;
+		grid-template-columns: 1fr 2fr;
+	}
+	#right-side
+	{
+		display: grid;
 	}
 </style>
